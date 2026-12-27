@@ -1,9 +1,13 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers and racing. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers, stealth, driving and racing. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
+
+## Choose the game type
+
+Use the [game-type catalog](references/game-types.md) to identify the primary player action and a failure test. For hybrids, select guidance per activity. Keep vehicle HUD, drift scoring and cinematic tours specific to games that need them. When incorporating references, file each useful hint under its relevant game type and connect it to a repeatable check.
 
 ## Start from the included examples
 
@@ -16,7 +20,7 @@ For a Three.js build, select the closest benchmark below and open its local PNG 
 | Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
 | Track a creature | [Grotto](assets/benchmarks/grotto.png) | Wing deformation, pursuit, lost-target search and trail depth |
 
-For vehicle handling, drifting or driving cameras, use the [driving playtest](references/driving.md). Evaluate steering, braking and recovery with a repeatable input trace before polishing the car.
+For racing, city traffic, vehicle handling, drifting or driving cameras, use the [driving playtest](references/driving.md). Evaluate steering, braking and recovery with a repeatable input trace before polishing the car.
 
 For jungles, caves, chases or creature AI, read the [Grotto guide](references/grotto.md). Reuse [wild.js](assets/wayfarer/wild.js) for L-systems, marching cubes, parallax occlusion mapping, skeletal animation and behavior trees. Test sensing separately from motion and keep collision geometry consistent with traversal.
 

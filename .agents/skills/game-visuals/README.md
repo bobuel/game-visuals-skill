@@ -4,7 +4,7 @@ Install the entire game-visuals folder in your personal Codex skills directory, 
 
 > Use $game-visuals to build a woodland outpost in this Three.js game. Draw on Hearth for lighting, Highlands for the landscape and Sanctuary for the guard. Keep the game camera, inspect the renders and refine the result.
 
-[Toolkit and API](references/toolkit.md) · [Technique guide](references/field-guide.md) · [Evaluation workflow](references/render-review.md)
+[By game type](references/game-types.md) · [Toolkit and API](references/toolkit.md) · [Technique guide](references/field-guide.md) · [Evaluation workflow](references/render-review.md)
 
 ![New composition assembled from components](assets/benchmarks/starter-remake.png)
 

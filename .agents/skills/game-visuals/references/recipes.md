@@ -1,6 +1,6 @@
 # Playtests by genre
 
-Run the same input or camera trace with a fixed seed before and after. Compare at the smallest supported resolution. Each recipe includes a failure test. Select the ones relevant to the requested game.
+Choose a route from the [game-type catalog](game-types.md). Run the same input or camera trace with a fixed seed before and after. Compare at the smallest supported resolution. Each recipe includes a failure test. Select the ones relevant to the requested game.
 
 ## Open world · cross a biome boundary
 
