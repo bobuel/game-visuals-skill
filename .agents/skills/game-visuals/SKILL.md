@@ -16,6 +16,8 @@ For a Three.js build, select the closest benchmark below and open its local PNG 
 | Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
 | Track a creature | [Grotto](assets/benchmarks/grotto.png) | Wing deformation, pursuit, lost-target search and trail depth |
 
+For vehicle handling, drifting or driving cameras, use the [driving playtest](references/driving.md). Evaluate steering, braking and recovery with a repeatable input trace before polishing the car.
+
 For jungles, caves, chases or creature AI, read the [Grotto guide](references/grotto.md). Reuse [wild.js](assets/wayfarer/wild.js) for L-systems, marching cubes, parallax occlusion mapping, skeletal animation and behavior trees. Test sensing separately from motion and keep collision geometry consistent with traversal.
 
 Use `enhanced: true` to reproduce the remakes. Budget for reflections and bloom separately. For combat, capture windup, each contact and recovery. Match sparks to the blade crossing in each pose. For landscapes, frame the route with layered foliage and check the landmark at phone width. For survival, use a sequence of warm lights to lead from the work area to shelter.
