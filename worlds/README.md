@@ -38,3 +38,5 @@ The entry point main.js reuses the [viewer](../.agents/skills/game-visuals/asset
 - **Hearth** uses a shingled cabin, log ends, crates, a splitting stump, a suspended cauldron, short-range lights, a flickering flame mesh and instanced additive sprites. Smoke uses billboards.
 - **Sanctuary** uses modular voussoirs, fluted columns, articulated weapon transforms, vertex-deformed cloth, radial inlays, a timed ground cue, opposing emissive edges and contact patches. The poses are stylized and the strikes are scripted.
 - **Shared** features include generated grain, instanced meshes, directional shadows and a shader pass with depth-based contact darkening, radial light scattering, highlight spread, tone shaping and vignette. These are screen-space approximations. See [review notes](../.agents/skills/game-visuals/references/render-review.md).
+
+The build also writes `grotto.html`, an independent interactive [creature study](../.agents/skills/game-visuals/references/grotto.md).

@@ -49,7 +49,7 @@ controls.update()
 const kit = createKit({ scene, camera: cam, renderer, preset: id, enhanced })
 kit.world()
 const hide = () => document.querySelectorAll('small,nav').forEach((el) => (el.hidden = !el.hidden))
-for (const link of document.querySelectorAll('nav a[href]')) {
+for (const link of document.querySelectorAll('nav a[href^="?s="]')) {
   const target = new URL(link.href).searchParams.get('s')
   if (target === id) link.setAttribute('aria-current', 'page')
   if (!enhanced) link.href += '&classic'

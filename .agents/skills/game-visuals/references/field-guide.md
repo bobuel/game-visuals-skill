@@ -120,6 +120,10 @@ Each entry gives a use, an implementation and a cheaper option or failure check.
 8. **Additive recoil · Core M** — Apply a reference-relative upper-body clip over locomotion. Remove unrelated root tracks.
 9. **Inverse kinematics · Add M** — Use CCDIKSolver on compatible bone chains for hand placement. Clamp reach and skip distant rigs.
 10. **Target outlines · Add H** — Limit OutlinePass to selected objects. Check hidden-edge settings against stealth rules. Use a marker on mobile.
+11. **Skeletal animation · Core M** — Blend normalized bone weights on a SkinnedMesh. Check hinges at extreme poses and share clips across compatible rigs.
+12. **Behavior trees · Build M** — Prioritize visible threats over last-seen search and patrol. Keep memory per actor. Stagger expensive perception tests and check loss of sight.
+
+See [Grotto](grotto.md) for runnable examples of these two techniques plus L-systems, marching cubes and parallax occlusion mapping.
 
 ## 10 · Camera and game feel
 

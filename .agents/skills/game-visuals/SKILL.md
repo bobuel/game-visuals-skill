@@ -1,6 +1,6 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers and racing. Includes reusable Three.js code, three offline scene presets and rendered benchmarks. Use for procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers and racing. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
@@ -14,6 +14,9 @@ For a Three.js build, select the closest benchmark below and open its local PNG 
 | Explore a landscape | [Highlands](assets/benchmarks/lake-remake.png) | Landmark silhouette, shoreline, foliage depth and water |
 | Find shelter and supplies | [Hearth](assets/benchmarks/camp-remake.png) | Warm work area, readable entrance and cool background |
 | Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
+| Track a creature | [Grotto](assets/benchmarks/grotto.png) | Wing deformation, pursuit, lost-target search and trail depth |
+
+For jungles, caves, chases or creature AI, read the [Grotto guide](references/grotto.md). Reuse [wild.js](assets/wayfarer/wild.js) for L-systems, marching cubes, parallax occlusion mapping, skeletal animation and behavior trees. Test sensing separately from motion and keep collision geometry consistent with traversal.
 
 Use `enhanced: true` to reproduce the remakes. Budget for reflections and bloom separately. For combat, capture windup, each contact and recovery. Match sparks to the blade crossing in each pose. For landscapes, frame the route with layered foliage and check the landmark at phone width. For survival, use a sequence of warm lights to lead from the work area to shelter.
 
@@ -24,7 +27,7 @@ Read the [component guide](references/toolkit.md). Reuse the relevant builders i
 1. Inspect package version, renderer, game loop, lighting, camera, quality settings, existing art direction and target hardware. Honor the requested scope. For a review, return findings and a test plan. For implementation, make and test changes.
 2. Pick a player task and a failure condition from [genre playtests](references/recipes.md). If the player cannot read the attack or find the path, address that before surface polish.
 3. Reproduce a representative view and motion sequence. Lock seed, camera, input trace, time of day and resolution. Capture before images, then use [the audit](references/audit.md) where compatible.
-4. Choose the smallest appropriate change from the [120 techniques](references/field-guide.md). Look up only the relevant sections. Preserve authoritative gameplay, collisions, persistence, controls and accessibility settings.
+4. Choose the smallest appropriate change from the [122 techniques](references/field-guide.md). Look up only the relevant sections. Preserve authoritative gameplay, collisions, persistence, controls and accessibility settings.
 
 | Symptom | Guide sections | First experiment |
 |---|---|---|
