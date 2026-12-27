@@ -26,7 +26,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Visit [the modules](http://127.0.0.1:8000/worlds/). To regenerate the current base and final captures, install Python Playwright and Chromium, then run `python3 worlds/render.py`. For a single scene append `lake`, `camp` or `duel`. The script uses a local temporary server and writes raw canvas PNGs and renderer statistics. The old first passes are preserved.
 
-## Techniques to inspect in main.js
+## Techniques to inspect in the skill
+
+The entry point main.js reuses the [viewer](../.agents/skills/game-visuals/assets/wayfarer/viewer.js) and [kit](../.agents/skills/game-visuals/assets/wayfarer/kit.js) so the skill can travel on its own. See the [API guide](../.agents/skills/game-visuals/references/toolkit.md).
 
 - **Highlands** uses multi-octave terrain, altitude-dependent snow, a modular settlement, branching deciduous trees, wind-deformed grass, a moving sailboat and a mirrored camera with ripple distortion. The reflection is a bounded approximation without an oblique clipping plane.
 - **Hearth** uses a shingled cabin, log ends, crates, a splitting stump, a suspended cauldron, short-range lights, a flickering flame mesh and instanced additive sprites. Smoke uses billboards.

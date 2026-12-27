@@ -2,6 +2,10 @@
 
 A Codex skill for taking a visible gameplay problem from diagnosis through implementation and measurement. Start with the [120 techniques](.agents/skills/game-visuals/references/field-guide.md), [genre playtests](.agents/skills/game-visuals/references/recipes.md), [audit instructions](.agents/skills/game-visuals/references/audit.md) or [research notes](.agents/skills/game-visuals/references/sources.md).
 
+## Self-contained skill
+
+The entire [installable skill](.agents/skills/game-visuals/README.md) includes the [reusable Three.js module](.agents/skills/game-visuals/assets/wayfarer/kit.js), the [component guide](.agents/skills/game-visuals/references/toolkit.md), a standalone starter, the offline r180 viewer, and nine scene comparison images. Copy the whole skill folder once. No separate reference files are needed.
+
 ## Wayfarer
 
 Open the bundled `wayfarer.html` in a WebGL 2 browser, or [run the source and inspect the renders](worlds/README.md). Switch among the lake, camp and duel. Drag to orbit, scroll to zoom, press H to hide the controls and select Base to compare layers.

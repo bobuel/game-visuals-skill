@@ -1,0 +1,70 @@
+# Wayfarer component guide
+
+The paths below start at the directory containing SKILL.md. Use its absolute path when running scripts from a game. The library, all three scene builders, the starter, the Three.js r180 preview runtime and all benchmarks travel together. No external art or network fetches are required.
+
+## Pick a starting point
+
+| Goal | Use |
+|---|---|
+| Add parts to an existing Three.js game | Copy [kit.js](../assets/wayfarer/kit.js) into the game's source directory. Import it through the game's bundler. |
+| Make a new scene | Start with [starter.js](../assets/wayfarer/starter.js) and [its render](../assets/benchmarks/starter.png). It combines all three themes without invoking a demo world. |
+| Reproduce one complete composition | Use [viewer.js](../assets/wayfarer/viewer.js) for exact cameras, time, shadow settings and controls. |
+| Compare appearance | Inspect the PNGs in the table below. They are evaluation references. Keep them out of the rendered scene. |
+
+### Copy code into a game
+
+The optional helper uses only Python 3's standard library and refuses to overwrite. Run from the destination game. Replace SKILL with the actual skill path. Use one of these commands.
+
+```sh
+python3 "$SKILL/scripts/seed.py" --module src/wayfarer.js
+python3 "$SKILL/scripts/seed.py" my-new-scene
+```
+
+The first command exports one module with bare imports for three and its official add-ons. Reuse a compatible installed version of three. Check any revision differences against r180. The second copies a standalone directory with its own license and import map. Serve that directory with a local HTTP server. Open starter.html to edit a new composition or index.html to view the original three. Never add the preview runtime to a game that already provides three.
+
+### Integrate with the host
+
+```js
+import { createKit } from './wayfarer.js'
+const kit = createKit({ scene, camera, renderer, preset: 'camp', seed: 47 })
+const lodge = kit.house(-3, 0, -3, 5, 2.45, 0.2, true)
+kit.pine(5, 0, -2, 7, true)
+kit.fire(0, 0, 1)
+const guard = kit.knight(1.8, 0.5, -1, false, false)
+const sword = guard.getObjectByProperty('uuid', guard.userData.weapon)
+kit.flush()
+
+// Inside the existing game loop, after camera and character transforms
+sword.rotation.x = attackAngleRadians
+kit.update(elapsedSeconds)
+kit.reflect() // no-op unless water was created
+// Continue with the game's existing renderer or composer.
+
+// At level unload
+kit.dispose()
+```
+
+The factory attaches a group to the supplied scene. It creates no renderer, controls or frame loop. It uses a browser canvas for the radial sprite texture, so initialize on the client. The module takes Y as up, positions in scene units, angles in radians and time in absolute seconds. Constructors and callbacks are synchronous. One seed and the same build order reproduce the same scatter. Keep any gameplay random stream separate.
+
+## Parts
+
+- **Terrain** — `grid(width, depth, subdivisions, centerZ, height, tint)` returns a mesh. Supply `height(x,z)` and `tint(x,y,z)` returning a THREE.Color. Reuse height for placement. `noise(x,z)` is multi-octave gradient noise. `mountains()` and `forest()` build the scenes' distant backdrops.
+- **Vegetation** — `pine(x,y,z,height,near=false)`, `branching(x,y,z,height,palette)`, `tuft(x,y,z,height,flower=false)` and `boulder(x,y,z,width,height,depth,color)` queue instances. Use an array of hex colors for the optional branching palette. Group static objects by cell with `cluster([x,y,z],yaw,build)`. The callback receives the group and positions are local.
+- **Buildings** — `house(x,y,z,width,wallHeight,yaw,near=false,tower=false)` returns a group. Use the near variation for a roughly five-unit-wide cabin, the tower variation for a skyline landmark. `lantern(x,y,z)` adds a lantern and warm light.
+- **Effects** — `fire(x,y,z)` returns a movable cooking fire with pot, logs, smoke, embers and flicker. A supplied camera enables particle batching. `smoke(x,y,z)`, `glow([x,y,z],color,width,height,opacity)`, `light([x,y,z],color,intensity,distance)` and `contact(x,y,z,width,depth)` are available separately.
+- **Characters** — `knight(x,z,yaw,boss=false,animateWeapon=true)` returns a group at ground height. Adjust position.y to match terrain. Set the last argument false for game-controlled strikes. `weapon([x,y,z],boss=false)` returns a separate sword group. `cloth(width,height,color,flag=false)` returns a top-anchored animated mesh. These are visual models with scripted motion. Supply gameplay logic, collision and locomotion in the host.
+- **Water** — `water({width,depth,y})` creates one horizontal plane centered at world XZ zero. Keep the kit root untransformed for this effect. Call `reflect(optionalLookAtVector)` before the main render. This approximates reflection without oblique clipping. Inspect geometry crossing the plane, especially with low cameras.
+- **Lighting and finish** — `lighting()` adds preset sky, hemisphere and sun and replaces scene fog. Use it once when the kit owns the environment. Enable renderer shadows in the host if desired. `finish()` draws the complete scene with tone shaping, depth shading, shafts, glow and vignette. Use it in place of the usual final render only when the kit owns output conversion. It falls back to direct rendering without float targets. Water, full worlds and finishing use WebGLRenderer and a standard perspective camera. WebGPU needs separate shader work.
+- **Lifecycle** — `flush()` commits queued batches. `update(seconds)` also flushes pending instances and drives animation. Call once per frame. `dispose()` releases the kit's resources and restores its prior fog if still in use. Keep game-owned children outside the kit group. Dispose each kit before replacing a level.
+
+For the exact scene call `kit.world()` once on a fresh kit with preset lake, camp or duel. Defaults use seed 741. Follow the viewer's render order. Full scenes are authored around limited views. Adapt their parts to a game's travel and frame budgets. The viewer caches some shadows and sets renderer-wide flags, so keep its control code separate from game integrations.
+
+## Evidence
+
+| Scene | First attempt | Matched base | Finished |
+|---|---|---|---|
+| Highlands | [First](../assets/benchmarks/lake-first.png) | [Base](../assets/benchmarks/lake-base.png) | [Final](../assets/benchmarks/lake-final.png) |
+| Hearth | [First](../assets/benchmarks/camp-first.png) | [Base](../assets/benchmarks/camp-base.png) | [Final](../assets/benchmarks/camp-final.png) |
+| Sanctuary | [First](../assets/benchmarks/duel-first.png) | [Base](../assets/benchmarks/duel-base.png) | [Final](../assets/benchmarks/duel-final.png) |
+
+The JSON files alongside the base and final images are capture counters. To test toolkit changes, run `python3 scripts/check-scenes.py` from the skill root with Chromium, Playwright for Python and Pillow installed. It serves only the preview directory on loopback and compares six images at 1280 × 720. The test threshold of three mean RGB levels tolerates small browser differences. Review localized defects visually. For new compositions judge player tasks and style, since pixel comparisons require matched scenes.

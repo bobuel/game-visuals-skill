@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Visuals for Three.js"
+  short_description: "Build and review 3D scenes with local code and benchmarks"
+  default_prompt: "Use $game-visuals to build or improve this game with the bundled Three.js components. Choose the closest local benchmarks, render the result, inspect it, and iterate."

@@ -1,9 +1,21 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers and racing. Use for procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers and racing. Includes reusable Three.js code, three offline scene presets and rendered benchmarks. Use for procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
+
+## Start from the included examples
+
+For a Three.js build, select the closest benchmark below and open its local PNG before planning. Use the skill directory as the base for these paths. The user need not supply examples. Mix references by feature and respect any existing game style or user-provided art direction.
+
+| Player task | Visual benchmark | Inspect |
+|---|---|---|
+| Explore a landscape | [Highlands](assets/benchmarks/lake-final.png) | Landmark silhouette, shoreline, foliage depth and water |
+| Find shelter and supplies | [Hearth](assets/benchmarks/camp-final.png) | Warm work area, readable entrance and cool background |
+| Read an attack | [Sanctuary](assets/benchmarks/duel-final.png) | Weapon visibility, contrasting silhouettes and ground warning |
+
+Read the [component guide](references/toolkit.md). Reuse the relevant builders in [kit.js](assets/wayfarer/kit.js) and the [mixed scene example](assets/wayfarer/starter.js). For implementation, copy the needed module into the project so the game runs independently of the installed skill. Use the existing game loop and renderer. Keep demo controls and screenshots out of the gameplay build. For a review alone, leave project files unchanged.
 
 ## Decide what the player must see
 
@@ -30,7 +42,7 @@ description: Review, design, implement and profile Three.js game visuals for ope
 
 ## Render and revise
 
-For visual work, follow the [render review loop](references/render-review.md). Inspect actual captures in addition to code and logs. Keep the first pass, diagnose the most visible issue, change it and inspect the next render. Distinguish art-direction iterations from fixed-camera performance comparisons. When you cannot render, disclose that gap and avoid claims about appearance.
+For visual work, follow the [render review loop](references/render-review.md). Inspect actual captures in addition to code and logs. Compare the new game capture side by side with the chosen bundled benchmark. Keep the first pass, diagnose the most visible issue, change it and inspect the next render. Distinguish art-direction iterations from fixed-camera performance comparisons. When you cannot render, disclose that gap and avoid claims about appearance.
 
 ## Verify
 
