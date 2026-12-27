@@ -5,6 +5,7 @@ Start with the player's main decision. Pick one primary row and borrow from a se
 | Game type | First playable test | Apply these hints | Failure to catch |
 |---|---|---|---|
 | Circuit racing or drifting | Brake, slide and recover through one marked bend | [Vehicle and handling](driving.md), speed and slip audio, chase and cockpit views | A camera cut alters the score or bloom hides the braking point |
+| Watercraft racing or boating | Cross a wake, round a buoy and land after a crest | [Watercraft and ocean](watercraft.md), shared wave sampling, spray and reef visibility | Floating hulls, missed gates at speed or glare hiding a rival |
 | Open-world driving | Pick a district, merge through traffic, cross a bridge and return | [City and weather](driving.md#city-and-weather), [cell streaming](recipes.md#open-world--cross-a-biome-boundary), route map | A late load leaves a road gap or traffic jumps lanes at a seam |
 | Open-world exploration | Choose a fork by its landmark and find a route home | [Highlands travel](recipes.md#open-world--cross-a-biome-boundary), modular terrain, skyline and weather variation | Fog erases the destination or repeated pieces make forks indistinguishable |
 | Survival and crafting | Gather fuel in a storm, enter shelter, light a fire and leave | [Hearth](recipes.md#survival--return-to-shelter-at-dusk), exposure-driven rain and audio, time of day | Indoor rain, a silent dying fire or a map that gives away hidden supplies |
@@ -13,6 +14,8 @@ Start with the player's main decision. Pick one primary row and borrow from a se
 | RPG towns | Navigate by storefronts, approach a vendor and start dialogue | [Town playtest](recipes.md#other-routes), modular facades, pedestrian paths and interior ambience | NPCs block a doorway or a sign competes with the speaker |
 | Platformer or runner | Read the next landing while moving at maximum speed | [Landing playtest](recipes.md#other-routes), directional look-ahead, layered scenery and landing cues | Speed blur smears the ledge or the player needs sound to time a jump |
 | Creature riding or arena | Ride over a crest, turn sharply and respawn | [Linked movement](multiplayer.md#creature-riding-and-traversal), speed-sensitive camera and contact dust | Tail stretches at low frame rates or snaps across the map on reset |
+
+For coastal exploration and survival rafts, borrow [water contact](watercraft.md#start-with-water-contact) and shoreline visibility. Test docking and cargo stability before considering spectacle.
 
 ### Shared play and mobile
 

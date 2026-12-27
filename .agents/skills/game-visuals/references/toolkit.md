@@ -10,6 +10,7 @@ The paths below start at the directory containing SKILL.md. Use its absolute pat
 | Make a new scene | Start with [starter.js](../assets/wayfarer/starter.js) and [its render](../assets/benchmarks/starter-remake.png). It combines all three themes without invoking a demo world. |
 | Reproduce one complete composition | Use [viewer.js](../assets/wayfarer/viewer.js) for exact cameras, time, shadow settings and controls. |
 | Build vegetation, cave terrain or responsive creatures | Use the [Grotto guide](grotto.md) and [wild.js](../assets/wayfarer/wild.js). |
+| Place buoys or sample wave heights | Copy [swell.mjs](../assets/swell.mjs) separately and follow the [watercraft guide](watercraft.md). |
 | Compare appearance | Inspect the PNGs in the table below. They are evaluation references. Keep them out of the rendered scene. |
 
 ### Copy code into a game
