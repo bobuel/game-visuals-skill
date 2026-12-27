@@ -28,6 +28,10 @@ description: Review, design, implement and profile Three.js game visuals for ope
 - Use sRGB for ordinary color images and NoColorSpace for numeric maps such as roughness and normals. Preserve loader-assigned HDR and glTF metadata. Verify final output conversion happens once.
 - Reuse shared assets. Release owned resources and remove listeners on teardown. Keep a low-cost path for the target device.
 
+## Render and revise
+
+For visual work, follow the [render review loop](references/render-review.md). Inspect actual captures in addition to code and logs. Keep the first pass, diagnose the most visible issue, change it and inspect the next render. Distinguish art-direction iterations from fixed-camera performance comparisons. When you cannot render, disclose that gap and avoid claims about appearance.
+
 ## Verify
 
 Replay the same route and compare images, timings and gameplay cues. Check the smallest screen and reduced-motion settings. Rank remaining work by player impact, confidence and cost. Report measured changes separately from hypotheses, with test conditions and any gaps.

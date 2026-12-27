@@ -2,6 +2,14 @@
 
 A Codex skill for taking a visible gameplay problem from diagnosis through implementation and measurement. Start with the [120 techniques](.agents/skills/game-visuals/references/field-guide.md), [genre playtests](.agents/skills/game-visuals/references/recipes.md), [audit instructions](.agents/skills/game-visuals/references/audit.md) or [research notes](.agents/skills/game-visuals/references/sources.md).
 
+## Wayfarer
+
+Open the bundled `wayfarer.html` in a WebGL 2 browser, or [run the source and inspect the renders](worlds/README.md). Switch among the lake, camp and duel. Drag to orbit, scroll to zoom, press H to hide the controls and select Base to compare layers.
+
+Read [the render review](.agents/skills/game-visuals/references/render-review.md) for the visual defects, corrections and measurement limits.
+
+## Earlier blockout studies
+
 ![Six matching Three.js renders showing route guidance, attack arcs and firelight](examples/studies.png)
 
 These are simplified demonstrations. Each right-hand image combines shadows and fog with a task-specific change. Isolate each change separately when profiling.
