@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><title>Three.js field studies</title>
+<style>body{margin:0;background:#101921;color:#faf2d8;font:16px system-ui}main{display:grid;grid-template-columns:1fr 1fr;max-width:1200px;margin:auto}figure{margin:8px}canvas{width:100%;display:block}figcaption{padding:6px 0}</style>
+<main></main>
+<script type="module">
+import * as T from '../node_modules/three/build/three.module.js'
+import {createAudit} from '../.agents/skills/game-visuals/scripts/audit.mjs'
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+r.setSize(580,320)
+r.shadowMap.type=T.PCFSoftShadowMap
+const names=['Open world','Combat','Survival']
+for(let mode=0;mode<3;mode++)for(const after of [false,true]){
+ const night=mode===2, combat=mode===1
+ let seed=73
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const s=new T.Scene(), c=new T.PerspectiveCamera(51,580/320,.1,90)
+ c.position.set(0,3,7);c.lookAt(0,1,-2)
+ s.background=new T.Color(night?0x192341:0xffd7a0)
+ if(after)s.fog=new T.FogExp2(night?0x29395e:0xffd9ad,.042)
+ r.shadowMap.enabled=after
+ const sun=new T.DirectionalLight(night?0xaacaff:0xffdfac,night?.65:2.6)
+ sun.position.set(-6,8,-3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024)
+ Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10})
+ sun.shadow.normalBias=.025
+ s.add(new T.HemisphereLight(0xdaf2ff,0xb38460,night?.31:1.3),sun)
+ function mesh(g,color,x,y,z,lit=true){
+  const m=new T.Mesh(g,lit?new T.MeshStandardMaterial({color,flatShading:true}):new T.MeshBasicMaterial({color,side:T.DoubleSide}))
+  m.position.set(x,y,z);m.castShadow=m.receiveShadow=lit;s.add(m);return m
+ }
+ const box=(x,y,z,w,h,d,col)=>mesh(new T.BoxGeometry(w,h,d),col,x,y,z)
+ box(0,-.15,-12,72,.3,60,0x68814f)
+ for(let i=0;i<21;i++)mesh(new T.ConeGeometry(6+rand()*7,7+rand()*15,7),0x59677a,rand()*60-30,0,-24-rand()*16)
+ const batches=[new T.BoxGeometry(.23,.46,.23),...[.25,.21,.17].map(v=>new T.ConeGeometry(v,.53,7))].map((g,j)=>{
+  const batch=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:[0x684632,0x184338,0x215443,0x326349][j],flatShading:true}),180)
+  batch.castShadow=batch.receiveShadow=true;s.add(batch);return batch
+ })
+ for(let i=0;i<180;i++){
+  const z=4-rand()*27,x=(rand()>.5?1:-1)*(3.6+rand()*16),h=1.5+rand()*5
+  batches.forEach((b,j)=>b.setMatrixAt(i,new T.Matrix4().makeScale(j?h:1,h,j?h:1).setPosition(x,h*(j?.48+(j-1)*.19:.23),z)))
+ }
+ for(const b of batches){ b.instanceMatrix.needsUpdate=true;b.computeBoundingSphere() }
+ if(mode===0&&after){
+  const verts=[],idx=[]
+  for(let i=0;i<64;i++){
+   for(const side of [-1,1])verts.push(Math.sin(i*.11)*1.3+side*(1.3-i*.012),.012,-i*.4+6)
+   const k=i*2
+   if(i)idx.push(k-2,k-1,k,k,k-1,k+1)
+  }
+  const path=new T.BufferGeometry()
+  path.setAttribute('position',new T.Float32BufferAttribute(verts,3));path.setIndex(idx);path.computeVertexNormals()
+  mesh(path,0xc49662,0,0,0)
+  box(0,3,-16,2,6,2,0xe8cb95);mesh(new T.ConeGeometry(2,2,4),0xad3927,0,7,-16)
+ }
+ if(combat){
+  box(0,.92,-1,.83,1.14,.55,0x442939)
+  for(const x of [-.28,.28])box(x,.3,-1,.3,.6,.4,0x342737)
+  mesh(new T.IcosahedronGeometry(.41,1),0x594354,0,1.82,-1)
+  box(0,1.84,-.62,.49,.08,.06,0xffac32)
+  box(.85,1.47,-1,.13,2.3,.14,0xd0d7ee).rotation.z=-.37
+  if(after)for(const rad of [1.92,2.06])mesh(new T.RingGeometry(rad,rad+.075,48,1,-2.35,1.56),0xffec69,0,.05,-1,false).rotation.x=-Math.PI/2
+ }
+ if(night){
+  for(let i=0;i<9;i++)mesh(new T.DodecahedronGeometry(.27),0x7b7168,Math.cos(i*.698)*.85,.14,Math.sin(i*.698)*.85)
+  for(let i=0;i<7;i++)mesh(new T.ConeGeometry(.23,.6+rand(),5),i%2?0xffba30:0xff6622,rand()-.5,.55,rand()-.5,false)
+  box(-2.4,.56,-1,1.2,1.12,1,0xba7844)
+  for(const x of [-2.85,-1.95])box(x,.56,-1,.13,1.14,1.04,0x392e2a)
+  if(after){const fire=new T.PointLight(0xff8020,29,7);fire.position.y=1.35;s.add(fire)}
+ }
+ const draw=()=>r.render(s,c)
+ draw()
+ const f=document.createElement('figure'),a=document.createElement('canvas')
+ a.width=580;a.height=320;a.getContext('2d').drawImage(r.domElement,0,0)
+ f.append(a);const t=document.createElement('figcaption')
+ t.textContent=names[mode]+'  /  '+(after?['Depth, route and landmark','Double arc marks the strike','Firelight reveals supplies'][mode]:'Baseline')
+ f.append(t);document.querySelector('main').append(f)
+ if(night&&after){
+  const run=createAudit(r,{warmup:2,frames:10,done:v=>{window.report=v;console.log(v)}})
+  function loop(time){run(time,draw);if(!window.report)requestAnimationFrame(loop)}
+  requestAnimationFrame(loop)
+ }else{
+  s.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()});sun.shadow.dispose()
+ }
+}
+</script>

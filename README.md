@@ -1,13 +1,21 @@
-# Game visuals
+# Three.js game visuals
 
-A Codex skill for choosing real-time graphics techniques from the player's point of view. The [technique guide](.agents/skills/game-visuals/SKILL.md) covers procedural environments, materials, lighting, water, atmosphere and camera effects. It includes Three.js examples and performance tradeoffs.
+A Codex skill for taking a visible gameplay problem from diagnosis through implementation and measurement. Start with the [120 techniques](.agents/skills/game-visuals/references/field-guide.md), [genre playtests](.agents/skills/game-visuals/references/recipes.md), [audit instructions](.agents/skills/game-visuals/references/audit.md) or [research notes](.agents/skills/game-visuals/references/sources.md).
 
-## Use in a game project
+![Six matching Three.js renders showing route guidance, attack arcs and firelight](examples/studies.png)
 
-Copy the entire `.agents/skills/game-visuals` directory into the same path in your game repo. Start Codex there and try one of these prompts.
+These are simplified demonstrations. Each right-hand image combines shadows and fog with a task-specific change. Isolate each change separately when profiling.
 
-- **Rally track** — `$game-visuals Review why the car looks detached from the wet road. Compare contact shadows, road roughness and reflections. Recommend the cheapest first change.`
-- **Blossom valley** — `$game-visuals Grow branching cherry trees and instance the flowers. Keep the path visible and compare draw calls before and after.`
-- **Sky temple** — `$game-visuals Give the waterfall a sense of direction and scale with flow maps and impact mist. Check the view from the bridge on mobile.`
+## Use in Codex
 
-This skill provides instructions. It contains no game assets or runtime dependencies.
+Copy the directory `.agents/skills/game-visuals` into the same location in your game project. For personal use across projects, copy the inner `game-visuals` folder to `~/.agents/skills/`. Start a fresh Codex session in your project and try one of these prompts.
+
+- **Open world** — `$game-visuals Find the cause of the hitch when entering the forest. Compare regional instancing and vegetation LOD on a repeatable route.`
+- **Combat** — `$game-visuals Make enemy attacks readable through particles. Compare the warning with actual hit timing and test without camera shake.`
+- **Survival** — `$game-visuals Make the camp navigable at dusk while keeping the surrounding forest dark. Check rain shelter, resource visibility and low-end settings.`
+
+## Run the optional example
+
+From the extracted repository root, run `npm install --no-save --package-lock=false three@0.180.0`, then `python3 -m http.server 8000 --bind 127.0.0.1`. Visit [the local examples](http://127.0.0.1:8000/examples/). The browser console prints a short WebGL smoke test on the camp scene. For real measurements use the longer audit on your game's play loop. The example needs WebGL 2. The skill itself needs no npm installation.
+
+Run `node --test examples/audit.test.mjs` for counter checks. The optional Python image comparison uses Pillow.
