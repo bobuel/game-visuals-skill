@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><link
+    rel="icon"
+    href="data:,"
+  /><title>Wayfarer • Three studies</title>
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      background: #13171b;
+      color: #ffefd2;
+      font: 13px system-ui;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    nav {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #11191dda;
+      padding: 8px;
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      text-decoration: none;
+      border-radius: 24px;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+    a:hover,
+    button:hover,
+    [aria-current] {
+      background: #fae0ad;
+      color: #251e1c;
+    }
+    small {
+      position: absolute;
+      top: 15px;
+      left: 18px;
+      text-shadow: 0 1px 5px black;
+      letter-spacing: 2px;
+    }
+    @media (max-width: 540px) {
+      a,
+      button {
+        padding: 7px;
+      }
+    }</style
+  ><small>DRAG TO LOOK · WHEEL TO ZOOM · H TO HIDE</small>
+  <nav>
+    <a href="?s=lake">Highlands</a><a href="?s=camp">Hearth</a><a href="?s=duel">Sanctuary</a
+    ><button id="play">Pause</button><button id="toggle">Base</button>
+  </nav>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+  <script type="module" src="./viewer.js"></script>
+</html>
