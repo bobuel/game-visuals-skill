@@ -1,6 +1,6 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers, stealth, driving and racing. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers, stealth, racing, driving and multiplayer games. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
@@ -8,6 +8,8 @@ description: Review, design, implement and profile Three.js game visuals for ope
 ## Choose the game type
 
 Use the [game-type catalog](references/game-types.md) to identify the primary player action and a failure test. For hybrids, select guidance per activity. Keep vehicle HUD, drift scoring and cinematic tours specific to games that need them. When incorporating references, file each useful hint under its relevant game type and connect it to a repeatable check.
+
+For creature mounts, multiplayer rooms or mobile quality scaling, use the relevant sections of the [multiplayer playtest](references/multiplayer.md). Apply networking guidance only to shared play.
 
 ## Start from the included examples
 

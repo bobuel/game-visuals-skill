@@ -12,6 +12,11 @@ Start with the player's main decision. Pick one primary row and borrow from a se
 | Creature chase or stealth | Break sight at a fork, hide and observe the search | [Grotto](grotto.md), cover silhouettes, positional sound and last-seen memory | A pursuer tracks through cover or a camera tour exposes hidden enemies |
 | RPG towns | Navigate by storefronts, approach a vendor and start dialogue | [Town playtest](recipes.md#other-routes), modular facades, pedestrian paths and interior ambience | NPCs block a doorway or a sign competes with the speaker |
 | Platformer or runner | Read the next landing while moving at maximum speed | [Landing playtest](recipes.md#other-routes), directional look-ahead, layered scenery and landing cues | Speed blur smears the ledge or the player needs sound to time a jump |
+| Creature riding or arena | Ride over a crest, turn sharply and respawn | [Linked movement](multiplayer.md#creature-riding-and-traversal), speed-sensitive camera and contact dust | Tail stretches at low frame rates or snaps across the map on reset |
+
+### Shared play and mobile
+
+Multiplayer is a mode across genres. For online projects, pair the primary row with the [shared simulation table](multiplayer.md#shared-simulation). Test finish order in racing, hit resolution in combat and exclusive pickups in co-op survival. Use the [two-player checklist](multiplayer.md#two-player-release-checklist) for a shared build. Use the [phone quality check](multiplayer.md#phone-quality) for mobile projects including solo games. See the [nine-slide source notes](multiplayer.md#source-notes).
 
 ### How to combine hints
 
