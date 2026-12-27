@@ -4,7 +4,7 @@ A Codex skill for building and refining 3D game scenes. It includes reusable Thr
 
 ![Highlands — an alpine village across a lake, framed by autumn trees and wildflowers](worlds/renders/lake-final.png)
 
-[Highlands](worlds/renders/lake-final.png) · [Hearth](worlds/renders/camp-final.png) · [Sanctuary](worlds/renders/duel-final.png)
+**[Live Demo](https://bobuel.github.io/game-visuals-skill/)** · [Highlands](worlds/renders/lake-final.png) · [Hearth](worlds/renders/camp-final.png) · [Sanctuary](worlds/renders/duel-final.png)
 
 ## Install once
 
