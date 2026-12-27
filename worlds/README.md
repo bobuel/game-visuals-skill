@@ -2,6 +2,10 @@
 
 These original, procedurally modeled scenes use Three.js 0.180.0. Each scene has an orbit camera and animated elements. They are bounded visual studies. There is no player simulation, streamed world, inventory or damage system.
 
+The viewer starts with the rebuilt [Sanctuary](../.agents/skills/game-visuals/assets/benchmarks/duel-remake.png). Explore [Highlands](../.agents/skills/game-visuals/assets/benchmarks/lake-remake.png) and [Hearth](../.agents/skills/game-visuals/assets/benchmarks/camp-remake.png) or choose **Original** to see the versions below.
+
+## Original captures
+
 | Scene | First art pass | Controlled base | Finished render | Captured calls | Submitted triangles |
 |---|---|---|---|---:|---:|
 | Highlands | [First](renders/lake-first.png) | [Base](renders/lake-base.png) | [Final](renders/lake-final.png) | 141 | 1,596,097 |
@@ -12,7 +16,7 @@ The first art passes are archived screenshots taken before changes to framing, l
 
 ## Open the viewer
 
-Use the single-file HTML included in the download. If your browser restricts local documents, serve the extracted folder with `python3 -m http.server 8000 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8000/wayfarer.html). Switch scenes at the bottom, drag to orbit and scroll or pinch to zoom. H hides or restores controls. The viewer respects reduced motion at startup. The effects pass needs floating-point color targets and falls back to direct rendering without them.
+Use the single-file HTML included in the download. If your browser restricts local documents, serve the extracted folder with `python3 -m http.server 8000 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8000/wayfarer.html). Switch scenes at the bottom, drag to orbit and scroll or pinch to zoom. H hides or restores controls. The viewer respects reduced motion at startup. The remake uses an 8-bit fallback when floating-point targets are unavailable.
 
 ## Rebuild from source
 
@@ -24,7 +28,7 @@ python3 worlds/bundle.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [the modules](http://127.0.0.1:8000/worlds/). To regenerate the current base and final captures, install Python Playwright and Chromium, then run `python3 worlds/render.py`. For a single scene append `lake`, `camp` or `duel`. The script uses a local temporary server and writes raw canvas PNGs and renderer statistics. The old first passes are preserved.
+Visit [the modules](http://127.0.0.1:8000/worlds/). To regenerate the remake captures, install Python Playwright and Chromium, then run `python3 worlds/render.py`. For a single scene append `lake`, `camp` or `duel`. The script uses a local temporary server and writes raw canvas PNGs and renderer statistics. Use `--classic` to regenerate the original base and final files instead. The first passes and skill benchmarks are preserved.
 
 ## Techniques to inspect in the skill
 

@@ -2,9 +2,9 @@
 
 A Codex skill for building and refining 3D game scenes. It includes reusable Three.js code and rendered examples, so you can start without gathering reference images.
 
-![Highlands — an alpine village across a lake, framed by autumn trees and wildflowers](worlds/renders/lake-final.png)
+![Sanctuary — two knights crossing swords beneath a rose window](.agents/skills/game-visuals/assets/benchmarks/duel-remake.png)
 
-**[Live Demo](https://bobuel.github.io/game-visuals-skill/)** · [Highlands](worlds/renders/lake-final.png) · [Hearth](worlds/renders/camp-final.png) · [Sanctuary](worlds/renders/duel-final.png)
+**[Live Demo](https://bobuel.github.io/game-visuals-skill/)** · [Original duel](https://bobuel.github.io/game-visuals-skill/?s=duel&classic) · [Highlands](https://bobuel.github.io/game-visuals-skill/?s=lake) · [Hearth](https://bobuel.github.io/game-visuals-skill/?s=camp)
 
 ## Install once
 

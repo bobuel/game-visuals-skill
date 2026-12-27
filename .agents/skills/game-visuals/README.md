@@ -6,8 +6,8 @@ Install the entire game-visuals folder in your personal Codex skills directory, 
 
 [Toolkit and API](references/toolkit.md) · [Technique guide](references/field-guide.md) · [Evaluation workflow](references/render-review.md)
 
-![New composition assembled from components](assets/benchmarks/starter.png)
+![New composition assembled from components](assets/benchmarks/starter-remake.png)
 
 ## Browse without a package manager
 
-From this folder, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory assets/wayfarer`. Open [the viewer](http://127.0.0.1:8000/) or [the mixed scene](http://127.0.0.1:8000/starter.html). Use WebGL 2. The offline runtime includes Three.js r180 and three official add-ons under the [MIT license](assets/wayfarer/vendor/LICENSE). No web service or account is needed. Optional regression tools have separate Python requirements listed in the component guide.
+From this folder, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory assets/wayfarer`. Open [the viewer](http://127.0.0.1:8000/) or [the mixed scene](http://127.0.0.1:8000/starter.html). Choose **Original** in any scene to compare it with the remake. Press H to hide the controls. Use WebGL 2. The offline runtime includes Three.js r180 and three official add-ons under the [MIT license](assets/wayfarer/vendor/LICENSE). No web service or account is needed. Optional regression tools have separate Python requirements listed in the component guide.

@@ -21,7 +21,11 @@
     }
     nav {
       position: absolute;
-      bottom: 20px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      max-width: 96vw;
+      box-sizing: border-box;
+      flex-wrap: wrap;
+      justify-content: center;
       left: 50%;
       transform: translateX(-50%);
       background: #11191dda;
@@ -58,13 +62,14 @@
     @media (max-width: 540px) {
       a,
       button {
-        padding: 7px;
+        padding: 7px 5px;
+        font-size: 12px;
       }
     }</style
   ><small>DRAG TO LOOK · WHEEL TO ZOOM · H TO HIDE</small>
   <nav>
     <a href="?s=lake">Highlands</a><a href="?s=camp">Hearth</a><a href="?s=duel">Sanctuary</a
-    ><button id="play">Pause</button><button id="toggle">Base</button>
+    ><a id="compare"></a><button id="play">Pause</button><button id="toggle">Base</button>
   </nav>
   <script type="importmap">
     {

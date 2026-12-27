@@ -11,9 +11,11 @@ For a Three.js build, select the closest benchmark below and open its local PNG 
 
 | Player task | Visual benchmark | Inspect |
 |---|---|---|
-| Explore a landscape | [Highlands](assets/benchmarks/lake-final.png) | Landmark silhouette, shoreline, foliage depth and water |
-| Find shelter and supplies | [Hearth](assets/benchmarks/camp-final.png) | Warm work area, readable entrance and cool background |
-| Read an attack | [Sanctuary](assets/benchmarks/duel-final.png) | Weapon visibility, contrasting silhouettes and ground warning |
+| Explore a landscape | [Highlands](assets/benchmarks/lake-remake.png) | Landmark silhouette, shoreline, foliage depth and water |
+| Find shelter and supplies | [Hearth](assets/benchmarks/camp-remake.png) | Warm work area, readable entrance and cool background |
+| Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
+
+Use `enhanced: true` to reproduce the remakes. Budget for reflections and bloom separately. For combat, capture windup, each contact and recovery. Match sparks to the blade crossing in each pose. For landscapes, frame the route with layered foliage and check the landmark at phone width. For survival, use a sequence of warm lights to lead from the work area to shelter.
 
 Read the [component guide](references/toolkit.md). Reuse the relevant builders in [kit.js](assets/wayfarer/kit.js) and the [mixed scene example](assets/wayfarer/starter.js). For implementation, copy the needed module into the project so the game runs independently of the installed skill. Use the existing game loop and renderer. Keep demo controls and screenshots out of the gameplay build. For a review alone, leave project files unchanged.
 
