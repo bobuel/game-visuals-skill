@@ -1,6 +1,6 @@
 # Choose hints by game type
 
-Start with the player's main decision. Pick one primary row and borrow from a second only for mechanics the game actually includes. For an existing game, preserve the established camera, controls and art direction. Scope the work to the requested feature.
+Start with the player's main decision. Pick one primary row per activity. Borrow only the sections needed for other mechanics. For an existing game, preserve the established camera, controls and art direction. Scope the work to the requested feature.
 
 | Game type | First playable test | Apply these hints | Failure to catch |
 |---|---|---|---|
@@ -19,7 +19,7 @@ For coastal exploration and survival rafts, borrow [water contact](watercraft.md
 
 ### Shared play and mobile
 
-Multiplayer is a mode across genres. For online projects, pair the primary row with the [shared simulation table](multiplayer.md#shared-simulation). Test finish order in racing, hit resolution in combat and exclusive pickups in co-op survival. Use the [two-player checklist](multiplayer.md#two-player-release-checklist) for a shared build. Use the [phone quality check](multiplayer.md#phone-quality) for mobile projects including solo games. See the [nine-slide source notes](multiplayer.md#source-notes).
+Multiplayer is a mode across genres. For networked multiplayer projects, pair the primary row with the [shared simulation table](multiplayer.md#shared-simulation). Test finish order in racing, hit resolution in combat and exclusive pickups in co-op survival. Use the [two-player checklist](multiplayer.md#two-player-release-checklist) for a shared build. Use the [phone quality check](multiplayer.md#phone-quality) for mobile projects including solo games. See the [nine-slide source notes](multiplayer.md#source-notes).
 
 ### How to combine hints
 

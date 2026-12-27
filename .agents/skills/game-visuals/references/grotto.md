@@ -2,7 +2,7 @@
 
 [First pass](../assets/benchmarks/grotto-first.png) · [Relief off](../assets/benchmarks/grotto-flat.png) · [Relief on](../assets/benchmarks/grotto.png) · [Reusable code](../assets/wayfarer/wild.js) · [Scene setup](../assets/wayfarer/grotto.js)
 
-Open `grotto.html` on the [local server](../README.md). Move a pointer or drag on the canvas. Watch the moth approach and hover. Switch off the light and watch it search, then patrol. Pause and toggle Relief while looking at the two tracks in the foreground. The first pass changed composition. Only the last two images isolate the shader.
+From the skill directory run `python3 -m http.server 8000 --bind 127.0.0.1 --directory assets/wayfarer` and open [Grotto](http://127.0.0.1:8000/grotto.html). Move a pointer or drag on the canvas. Watch the moth approach and hover. Switch off the light and watch it search, then patrol. Pause and toggle Relief while looking at the two tracks in the foreground. The first pass changed composition. Only the last two images isolate the shader.
 
 For a project with three installed, run `python3 "$SKILL/scripts/seed.py" --wild src/wild.js`. Import the functions below individually. The scene also uses kit.js for lighting and finishing. The standalone directory export includes both modules.
 
@@ -32,4 +32,4 @@ For a project with three installed, run `python3 "$SKILL/scripts/seed.py" --wild
 
 > Keep the same bike, camera and input trace. Use L-systems to frame the road, marching cubes for a passable rock arch and parallax occlusion mapping for shallow mud. Rig the pursuer with skeletal animation. Let a behavior tree switch from patrol to pursuit on sight, investigate the last visible corner and abandon the chase after a timeout. Capture the turn, the tunnel and the first lost-sight frame. Test the route again with relief disabled.
 
-Run `python3 scripts/check-grotto.py` from the skill directory with the [browser test dependencies](toolkit.md). It checks both 1280 × 720 images, control width and decisions in a narrow viewport.
+Run `python3 scripts/check-grotto.py` from the skill directory with Chromium, Python Playwright and Pillow installed. It checks both 1280 × 720 images, control width and decisions in a narrow viewport.

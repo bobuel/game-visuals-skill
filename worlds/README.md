@@ -16,7 +16,7 @@ The first art passes are archived screenshots taken before changes to framing, l
 
 ## Open the viewer
 
-Use the single-file HTML included in the download. If your browser restricts local documents, serve the extracted folder with `python3 -m http.server 8000 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8000/wayfarer.html). Switch scenes at the bottom, drag to orbit and scroll or pinch to zoom. H hides or restores controls. The viewer respects reduced motion at startup. The remake uses an 8-bit fallback when floating-point targets are unavailable.
+For a repository checkout, follow the source instructions below. If your download includes the prebuilt wayfarer.html file, open it directly. If your browser restricts local documents, serve the extracted folder with `python3 -m http.server 8000 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8000/wayfarer.html). Switch scenes at the bottom, drag to orbit and scroll or pinch to zoom. H hides or restores controls. The viewer respects reduced motion at startup. The remake uses an 8-bit fallback when floating-point targets are unavailable.
 
 ## Rebuild from source
 

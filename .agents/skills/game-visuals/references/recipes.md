@@ -1,6 +1,6 @@
 # Playtests by genre
 
-Choose a route from the [game-type catalog](game-types.md). Run the same input or camera trace with a fixed seed before and after. Compare at the smallest supported resolution. Each recipe includes a failure test. Select the ones relevant to the requested game.
+Use the section that matches the selected player action. Run the same input or camera trace with a fixed seed before and after. Compare at the smallest supported resolution. Each recipe includes a failure test. Select the ones relevant to the requested game.
 
 ## Open world · cross a biome boundary
 
@@ -32,4 +32,4 @@ Apply weather by exposure. Test the roof above the player, fade rain at threshol
 
 - **RPG town** — Distinguish vendors by silhouette and signage. Blend indoor and outdoor lighting at doors. Walk the conversation camera behind a column and verify the speaker and subtitles remain visible.
 - **Platformer** — Add a projected landing shadow and damped look-ahead. Keep background contrast below ledge contrast. Jump at maximum speed, reverse and land near the screen edge with shake disabled.
-- **Racing** — Start with the [driving playtest](driving.md). Tune road mipmaps and anisotropy, then tire contact and lacquer. Repeat a wet bend at top speed. Check braking markers with reflections and blur disabled before adding either.
+- **Road racing** — Start with the [driving playtest](driving.md). Tune road mipmaps and anisotropy, then tire contact and lacquer. Repeat a wet bend at top speed. Check braking markers with reflections and blur disabled before adding either.

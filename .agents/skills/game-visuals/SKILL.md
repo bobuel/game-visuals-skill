@@ -5,17 +5,21 @@ description: Review, design, implement and profile Three.js game visuals for ope
 
 # Three.js game visuals
 
-## Choose the game type
+## Start with the request
 
-Use the [game-type catalog](references/game-types.md) to identify the primary player action and a failure test. For hybrids, select guidance per activity. Keep vehicle HUD, drift scoring and cinematic tours specific to games that need them. When incorporating references, file each useful hint under its relevant game type and connect it to a repeatable check.
+- **Review or advice.** Inspect the relevant evidence, report findings in order of player impact and suggest a check for each. Leave project files unchanged unless the user also requests fixes. Skip the implementation steps.
+- **Build or fix.** Identify the player action and what would count as failure. Inspect the host's Three.js version, renderer, loop, camera, art direction and target hardware. Preserve existing gameplay and controls outside the request.
+- **Maintain this skill.** When asked to incorporate a reference, merge useful ideas into the relevant guide with their source and a repeatable test. Keep proposed techniques separate from verified implementations. Ordinary game work stays in the game project.
 
-For jet skis, boats, rafts and ocean traversal, use the [watercraft guide](references/watercraft.md). Match visible waves to hull contact and reserve scoring for races.
+## Choose one route
 
-For creature mounts, multiplayer rooms or mobile quality scaling, use the relevant sections of the [multiplayer playtest](references/multiplayer.md). Apply networking guidance only to shared play.
+Use the [game-type catalog](references/game-types.md) once when choosing a playtest. Follow the relevant row directly to its section. For a focused task with a known test, go straight to that test. Borrow other sections only for related mechanics. Treat optional links and source notes as references. Do not restart the selection process.
 
-## Start from the included examples
+For example, a solo jet ski race uses the watercraft route. A mobile survival game uses the shelter route plus phone quality when relevant. Add shared simulation only for networked features. Counts, budgets, controls and preset names in examples are starting points.
 
-For a Three.js build, select the closest benchmark below and open its local PNG before planning. Use the skill directory as the base for these paths. The user need not supply examples. Mix references by feature and respect any existing game style or user-provided art direction.
+## Visual references
+
+For visual changes, inspect the current player view or supplied reference first. Open a local PNG below when it illustrates the feature. Use the directory containing SKILL.md as the base. If no benchmark fits, use the project's first capture and the chosen failure test.
 
 | Player task | Visual benchmark | Inspect |
 |---|---|---|
@@ -24,20 +28,11 @@ For a Three.js build, select the closest benchmark below and open its local PNG 
 | Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
 | Track a creature | [Grotto](assets/benchmarks/grotto.png) | Wing deformation, pursuit, lost-target search and trail depth |
 
-For racing, city traffic, vehicle handling, drifting or driving cameras, use the [driving playtest](references/driving.md). Evaluate steering, braking and recovery with a repeatable input trace before polishing the car.
+## Implement only the requested change
 
-For jungles, caves, chases or creature AI, read the [Grotto guide](references/grotto.md). Reuse [wild.js](assets/wayfarer/wild.js) for L-systems, marching cubes, parallax occlusion mapping, skeletal animation and behavior trees. Test sensing separately from motion and keep collision geometry consistent with traversal.
-
-Use `enhanced: true` to reproduce the remakes. Budget for reflections and bloom separately. For combat, capture windup, each contact and recovery. Match sparks to the blade crossing in each pose. For landscapes, frame the route with layered foliage and check the landmark at phone width. For survival, use a sequence of warm lights to lead from the work area to shelter.
-
-Read the [component guide](references/toolkit.md). Reuse the relevant builders in [kit.js](assets/wayfarer/kit.js) and the [mixed scene example](assets/wayfarer/starter.js). For implementation, copy the needed module into the project so the game runs independently of the installed skill. Use the existing game loop and renderer. Keep demo controls and screenshots out of the gameplay build. For a review alone, leave project files unchanged.
-
-## Decide what the player must see
-
-1. Inspect package version, renderer, game loop, lighting, camera, quality settings, existing art direction and target hardware. Honor the requested scope. For a review, return findings and a test plan. For implementation, make and test changes.
-2. Pick a player task and a failure condition from [genre playtests](references/recipes.md). If the player cannot read the attack or find the path, address that before surface polish.
-3. Reproduce a representative view and motion sequence. Lock seed, camera, input trace, time of day and resolution. Capture before images, then use [the audit](references/audit.md) where compatible.
-4. Choose the smallest appropriate change from the [122 techniques](references/field-guide.md). Look up only the relevant sections. Preserve authoritative gameplay, collisions, persistence, controls and accessibility settings.
+1. Reproduce the failure or capture the first playable pass. For performance claims, lock seed, camera, inputs, time and resolution and use the [WebGL audit](references/audit.md) where compatible.
+2. If needed, consult the relevant section of the [field guide](references/field-guide.md) below. Choose the smallest effective change.
+3. When using bundled code, consult the [component guide](references/toolkit.md). Copy only needed modules. Keep the host's loop and renderer. The standalone demos own their own scheduling. Use `enhanced: true` to reproduce Wayfarer remakes. Keep screenshots and demo controls out of the game.
 
 | Symptom | Guide sections | First experiment |
 |---|---|---|
@@ -55,10 +50,8 @@ Read the [component guide](references/toolkit.md). Reuse the relevant builders i
 - Use sRGB for ordinary color images and NoColorSpace for numeric maps such as roughness and normals. Preserve loader-assigned HDR and glTF metadata. Verify final output conversion happens once.
 - Reuse shared assets. Release owned resources and remove listeners on teardown. Keep a low-cost path for the target device.
 
-## Render and revise
+## Verify and finish
 
-For visual work, follow the [render review loop](references/render-review.md). Inspect actual captures in addition to code and logs. Compare the new game capture side by side with the chosen bundled benchmark. Keep the first pass, diagnose the most visible issue, change it and inspect the next render. Distinguish art-direction iterations from fixed-camera performance comparisons. When you cannot render, disclose that gap and avoid claims about appearance.
+Run the chosen test and inspect the result. For visual changes use the [render review](references/render-review.md) with actual captures. For logic or tooling, run the relevant functional checks. Check narrow screens and reduced motion when affected.
 
-## Verify
-
-Replay the same route and compare images, timings and gameplay cues. Check the smallest screen and reduced-motion settings. Rank remaining work by player impact, confidence and cost. Report measured changes separately from hypotheses, with test conditions and any gaps.
+Stop once the requested outcome and relevant checks pass. If a specific defect remains, change one likely cause and retest. If progress stalls, reassess the cause or test setup before another attempt. Report any unresolved limits, untested conditions and measured results. Do not claim visual verification without inspecting a render.

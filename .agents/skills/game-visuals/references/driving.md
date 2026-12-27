@@ -47,4 +47,4 @@ For Blender output, export GLB, load it with the matching Three.js GLTFLoader an
 - When selection is part of play, preview vehicle, paint and weather choices. Start from a fresh load, choose a combination, drive for two minutes, change views, reset and restart. Verify that selected values reach the simulation and that controls work after restart.
 - If requested, bind a slow camera tour to a separate control. Restore the player camera, input and HUD on exit. Record a short clip and test the delivered build from its actual entry point.
 
-See the [game-type catalog and slide sources](game-types.md#source-map) for adaptations. This guide describes suggested tests. The skill has no bundled driving simulation.
+Adapted from the [driving carousel](https://www.instagram.com/p/Dg8OnMJHK_m/). This guide describes suggested tests. The skill has no bundled driving simulation.

@@ -18,10 +18,10 @@ The helper temporarily owns renderer.info resets. Avoid running other counter co
 - The script reports animation-frame intervals, draw calls, submitted triangles, final resource counts and heuristic suggestions. The p95 value is the threshold at or below which 95% of samples fall. Counts are independent percentiles. Textures and geometries are counts, not bytes. Frame intervals include scheduling and CPU work and do not isolate GPU time.
 - At 60 fps the budget is 16.67 ms. The overBudget10Pct counter includes only intervals above 110% of budget to tolerate jitter. A display refresh cap can hide savings.
 - If halving drawing-buffer dimensions helps, test full-screen passes and transparency individually. Shadow map resolution may need its own test. If it barely changes, inspect CPU work, uploads, draw submission and geometry in a profiler.
-- For visual comparison run the optional image checker on matching PNG captures. Inspect flagged areas manually. The script measures brightness distribution and change, and cannot judge game intent. Verify the cue at full speed and in grayscale. Do not score visual quality solely by contrast.
+- For visual comparison set `SKILL` to the directory containing SKILL.md and run the optional image checker on matching PNG captures. Inspect flagged areas manually. The script measures brightness distribution and change, and cannot judge game intent. Verify the cue at full speed and in grayscale. Do not score visual quality solely by contrast.
 
 ```sh
-python compare.py before.png after.png --crop 120 80 320 240
+python3 "$SKILL/scripts/compare.py" before.png after.png --crop 120 80 320 240
 ```
 
 Install Pillow for the optional checker. Crop coordinates are left, top, right, bottom in pixels. Exclude changing HUD text. For combat, crop the wind-up and impact separately. For survival, compare the same supply crate before and after lighting changes.

@@ -68,5 +68,5 @@ Static hosting such as GitHub Pages can serve the client. A live room needs a re
 | 5 | Contact dust, speed cues, lighting, haze and event feedback. |
 | 6 | Profiling, adaptive quality, presets and a physical phone check. |
 | 7 | Separate hosting needs, invite links, controls, scores and friend testing. |
-| 8 | Optional branding fits the [existing showcase guidance](game-types.md#how-to-combine-hints). Exclude sales outreach. |
+| 8 | Keep optional branding replaceable. Exclude sales outreach. |
 | 9 | Closing promotion with no additional implementation advice. |

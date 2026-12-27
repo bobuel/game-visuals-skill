@@ -6,7 +6,7 @@ Use this loop for visual implementation. Match the target's visible subject scal
 
 1. Save the **first complete pass**. Reduce it to a thumbnail. Identify where the eye lands, whether the route is legible and which repeated shapes expose procedural generation. Fix the biggest problem in geometry or framing first.
 2. Save a **controlled baseline** at the final camera, seed, resolution and time. Toggle one feature when attributing a performance change. If comparing groups of effects, list the group. Moving a camera or changing a seed makes a composition study, not an isolated measurement.
-3. Inspect the **final render** at player scale. Compare edges and contacts at full resolution. Orbit or walk far enough to expose disconnected geometry. Inspect at least the wind-up, active and recovery poses for any gameplay claim about timing. Repeat until the specific defects have been addressed. Keep a record of remaining gaps.
+3. Inspect the **final render** at player scale. Compare edges and contacts at full resolution. Orbit or walk far enough to expose disconnected geometry. Inspect at least the wind-up, active and recovery poses for any gameplay claim about timing. Stop when the chosen player action reads clearly and the requested checks pass. Revisit only observed defects. Record any remaining gaps.
 
 ## Findings from three rendered WebGL studies
 

@@ -15,14 +15,14 @@ The paths below start at the directory containing SKILL.md. Use its absolute pat
 
 ### Copy code into a game
 
-The optional helper uses only Python 3's standard library and refuses to overwrite. Run from the destination game. Replace SKILL with the actual skill path. Use one of these commands.
+The optional helper uses only Python 3's standard library and refuses to overwrite. Run from the destination game. Set SKILL to the installed skill directory. For example, run `export SKILL="$HOME/.agents/skills/game-visuals"` for a personal install. Pick one command.
 
 ```sh
 python3 "$SKILL/scripts/seed.py" --module src/wayfarer.js
 python3 "$SKILL/scripts/seed.py" my-new-scene
 ```
 
-The first command exports one module with bare imports for three and its official add-ons. Reuse a compatible installed version of three. Check any revision differences against r180. The second copies a standalone directory with its own license and import map. Serve that directory with a local HTTP server. Open starter.html to edit a new composition or index.html to view the original three. Never add the preview runtime to a game that already provides three.
+The first command exports one module with bare imports for three and its official add-ons. Reuse a compatible installed version of three. Check any revision differences against r180. The second copies a standalone directory with its own license and import map. Serve that directory with a local HTTP server. Open starter.html to edit a new composition or index.html to view the remakes and switch to the originals. Never add the preview runtime to a game that already provides three.
 
 ### Integrate with the host
 
@@ -36,14 +36,18 @@ const guard = kit.knight(1.8, 0.5, -1, false, false)
 const sword = guard.getObjectByProperty('uuid', guard.userData.weapon)
 kit.flush()
 
-// Inside the existing game loop, after camera and character transforms
-sword.rotation.x = attackAngleRadians
-kit.update(elapsedSeconds)
-kit.reflect() // for water or the wet floor
-// Continue with the game's existing renderer or composer.
+// Call from the host loop after camera and character transforms.
+function updateLevel(elapsedSeconds, attackAngleRadians) {
+  sword.rotation.x = attackAngleRadians
+  kit.update(elapsedSeconds)
+  kit.reflect() // for water or the wet floor
+}
+// Keep the existing renderer or composer as the single final output.
 
-// At level unload
-kit.dispose()
+// Register this with the host's level unload hook.
+function unloadLevel() {
+  kit.dispose()
+}
 ```
 
 The factory attaches a group to the supplied scene. It creates no renderer, controls or frame loop. It uses a browser canvas for the radial sprite texture, so initialize on the client. The module takes Y as up, positions in scene units, angles in radians and time in absolute seconds. Constructors and callbacks are synchronous. One seed and the same build order reproduce the same scatter. Keep any gameplay random stream separate.
