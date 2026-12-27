@@ -20,6 +20,17 @@ Reserve high contrast for the next threat. Emit sparks on confirmed contact, the
 
 **Replay** a missed strike, a hit, overlapping enemies, a target behind a wall and a sudden camera turn. Compare the last safe frame and first damage frame with debug hit shapes. Verify readability in grayscale, without shake and at low frame rates.
 
+## First-person shooter · spot a threat in fog
+
+The [adilet.fndr Reel](https://www.instagram.com/reel/DhdgpgMxtRl/) shows six changes in a snowy pass. These are proposed Three.js adaptations. The clip provides no performance measurements.
+
+- **High-poly modeling and photorealistic textures.** Spend geometry on the sight opening, glove contours and rocky skyline. Use simpler distant trees. Put handling wear on edges and grips with roughness and normal detail. Inspect the material during reload and check that highlights stay clear of the reticle.
+- **Layered materials and golden hour lighting.** Blend rock and snow using the world-space surface normal’s upward component and a patchy noise mask. Use a low warm DirectionalLight and cool sky fill. Turn toward the sun and verify that the target still separates from the slope.
+- **Height fog.** Keep the ridge visible above a denser valley. Three.js FogExp2 varies with distance alone. For a low bank, sample density along the camera-to-fragment ray using world height. Compare two targets at equal range and different elevations. Keep a visible warning before damage even in the valley.
+- **Sound effects.** The Reel credits Higgsfield for a bullet flyby. For simulated projectiles, trigger one positional sound at closest approach on a near miss. Skip paths stopped by cover. Pair it with a visible directional cue and reserve hit feedback for confirmed hits.
+
+**Replay** the same encounter in clear air and fog. Aim down sights, fire a burst and return to hip view. Compare the reticle against the projected gameplay aim point through the transition. Count the time from the first readable cue to damage against the time needed to evade. If the window is too short, thin the fog or bring the cue forward. Repeat muted and with camera shake disabled.
+
 ## Survival · return to shelter at dusk
 
 Build three light levels around the camp, from warm task light through cooler paths to the distant skyline. Pair emissive flames with a local light. Tie intensity to fuel state. Use a distinctive crate silhouette and interaction icon within reach. Keep distant resources concealed if finding them is part of play.

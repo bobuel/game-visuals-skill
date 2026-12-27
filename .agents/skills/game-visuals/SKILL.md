@@ -1,6 +1,6 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, survival, RPGs, platformers, stealth, racing, watercraft, driving and multiplayer games. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, first-person shooters, survival, RPGs, platformers, stealth, racing, watercraft, driving and multiplayer games. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
