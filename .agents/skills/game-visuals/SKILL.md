@@ -1,6 +1,6 @@
 ---
 name: game-visuals
-description: Review, design, implement and profile Three.js game visuals for open worlds, combat, first-person shooters, survival, RPGs, platformers, stealth, racing, watercraft, driving and multiplayer games. Includes reusable Three.js code, three offline scene presets, an interactive cave study and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
+description: Review, design, implement and profile Three.js game visuals for open worlds, combat, first-person shooters, survival, RPGs, platformers, stealth, racing, watercraft, driving and multiplayer games. Includes reusable Three.js code, three offline scene presets, interactive cave and alpine camp studies and rendered benchmarks. Use for L-systems, marching cubes, parallax occlusion mapping, skeletal animation, behavior trees, procedural environments, lighting, materials, animation, game feel, readability and rendering performance on desktop and mobile.
 ---
 
 # Three.js game visuals
@@ -25,6 +25,7 @@ For visual changes, inspect the current player view or supplied reference first.
 |---|---|---|
 | Explore a landscape | [Highlands](assets/benchmarks/lake-remake.png) | Landmark silhouette, shoreline, foliage depth and water |
 | Find shelter and supplies | [Hearth](assets/benchmarks/camp-remake.png) | Warm work area, readable entrance and cool background |
+| Approach camp through dense foliage | [Ember Reach comparison](references/toolkit.md#ember-reach) | Trail width, gaps between conifers, firelight on soil and tent seams |
 | Read an attack | [Sanctuary](assets/benchmarks/duel-remake.png) | Weapon visibility, contrasting silhouettes and contact timing |
 | Track a creature | [Grotto](assets/benchmarks/grotto.png) | Wing deformation, pursuit, lost-target search and trail depth |
 

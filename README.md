@@ -27,4 +27,4 @@ at a time and show me how to check that the entrance stays visible in rain.
 
 Copy the [game-visuals folder](.agents/skills/game-visuals) into `~/.agents/skills/`. Start a new Codex session in your game project and use `$game-visuals` followed by your request.
 
-[Run the scenes offline](.agents/skills/game-visuals/README.md)
+[Ember Reach before and after](.agents/skills/game-visuals/references/toolkit.md#ember-reach) · [Run the scenes offline](.agents/skills/game-visuals/README.md)

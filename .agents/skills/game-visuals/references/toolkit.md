@@ -10,6 +10,7 @@ The paths below start at the directory containing SKILL.md. Use its absolute pat
 | Make a new scene | Start with [starter.js](../assets/wayfarer/starter.js) and [its render](../assets/benchmarks/starter-remake.png). It combines all three themes without invoking a demo world. |
 | Reproduce one complete composition | Use [viewer.js](../assets/wayfarer/viewer.js) for exact cameras, time, shadow settings and controls. |
 | Build vegetation, cave terrain or responsive creatures | Use the [Grotto guide](grotto.md) and [wild.js](../assets/wayfarer/wild.js). |
+| Build an alpine camp | Start with [Ember Reach](../assets/wayfarer/ember.js) and its [terrain and vegetation module](../assets/wayfarer/highland.js). |
 | Place buoys or sample wave heights | Copy [swell.mjs](../assets/swell.mjs) separately and follow the [watercraft guide](watercraft.md). |
 | Compare appearance | Inspect the PNGs in the table below. They are evaluation references. Keep them out of the rendered scene. |
 
@@ -82,3 +83,27 @@ For the exact scene call `kit.world()` once on a fresh kit with preset lake, cam
 | Sanctuary | [First](../assets/benchmarks/duel-first.png) | [Base](../assets/benchmarks/duel-base.png) | [Final](../assets/benchmarks/duel-final.png) | [Remake](../assets/benchmarks/duel-remake.png) |
 
 The JSON files alongside the base, final and remake images are capture counters. To test toolkit changes, run `python3 scripts/check-scenes.py` from the skill root with Chromium, Playwright for Python and Pillow installed. It serves only the preview directory on loopback and compares nine images at 1280 × 720 and the [return parry](../assets/benchmarks/duel-parry.png) at 960 × 540. Pass `classic` or `remake` to check one edition. The test threshold of three mean RGB levels tolerates small browser differences. Review localized defects visually. For new compositions judge player tasks and style, since pixel comparisons require matched scenes.
+
+## Ember Reach
+
+A bounded survival study in Three.js r180. Open [ember.html](../assets/wayfarer/ember.html) through the local server. Drag to look, walk with WASD, and press E at the log pile and then the fire. Press N to toggle light or H to hide controls. The trail, hearth, pier and vista buttons reset the camera.
+
+| Matched view | Original | Revised | What to check |
+|---|---|---|---|
+| Trail at sunset | [Before](../assets/benchmarks/ember-trail-before.png) | [After](../assets/benchmarks/ember-trail-after.png) | Can you trace the path to the fire and see the tower, lake and distant ridge through the trees? |
+| Hearth at night | [Before](../assets/benchmarks/ember-hearth-before.png) | [After](../assets/benchmarks/ember-hearth-after.png) | Check the soil under the pot, the tent silhouette, the crate joints and the far shore. |
+
+For the revised captures, load `ember.html?still` at 1600 × 900. In the console call `shot(0, 0)` for the trail or `shot(1, 1)` for the hearth. Both freeze animation at 3.5 seconds. The original and revised images share camera, light settings and time. Multiple features changed together. These images document appearance only.
+
+### What transferred across views
+
+- **Forest depth.** Use crossed, alpha-tested spruce silhouettes in the distance. For the nearest trees, distribute individual bent branches around trunks. Thin the needle mask until sky breaks through. Inspect from the side too. A low branch hid the sun on the trail even though the vista looked clear.
+- **Ground cover.** Use patches of bent grass, dark roots, lighter tips and paired fern leaflets. Let flower color vary by patch. Keep the tent opening, pile of logs and pier approach outside dense planting.
+- **Terrain.** Warp ridges at several scales. Use both slope and elevation for snow. Sample the same height function when placing plants and moving the camera. Give shoreline boulders their own displaced geometry so small path pebbles stay inexpensive.
+- **Materials.** Give cloth, timber, rock and soil distinct procedural grain and bump scales. Use independent roughness values. Shape the fabric with sag and raised seams where the edge is visible. Check for excessive shine under both the low sun and moon.
+
+### Reuse
+
+The full directory export includes this study. Use the [scene setup](../assets/wayfarer/ember.js) as the wiring example. The [highland module](../assets/wayfarer/highland.js) builds texture data in browser canvases. Pass its timber and shale materials to createKit as shown there. The kit owns those materials. The scene owns generated maps and must dispose them when replacing the level. The optional deep water setting changes tint, reflection mix and highlights.
+
+The camp uses fixed near and far regions and a combined ground-cover mesh. For a moving open world, split these into cells and profile draw calls, triangle count and alpha overdraw on target hardware. Start mobile tests with fewer boughs and lower reflection resolution. This example does not implement world streaming.

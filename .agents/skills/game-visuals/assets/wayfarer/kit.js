@@ -10,6 +10,7 @@ export function createKit({
   preset = 'lake',
   seed: initialSeed = 741,
   enhanced = false,
+  materials = {},
 } = {}) {
   if (!host?.isScene) throw new TypeError('Supply your THREE.Scene')
   if (!['lake', 'camp', 'duel'].includes(preset)) throw new RangeError('Unknown preset')
@@ -112,6 +113,7 @@ export function createKit({
     return mat
   }
   const mats = {
+    ...materials,
     stone: surface(),
     metal: surface(0.48),
     lit: new T.MeshBasicMaterial(),
@@ -294,7 +296,7 @@ export function createKit({
       R(-0.4, 0.4),
       R(0, 6),
       R(-0.3, 0.3),
-    ])
+    ], mats.shale ? 'shale' : 'stone')
   }
   function pine(x, y, z, h, near = false) {
     const bark = 0x48312a
@@ -1490,7 +1492,7 @@ export function createKit({
     }
   }
 
-  function waterPlane({ width = 120, depth = 130, y = 0 } = {}) {
+  function waterPlane({ width = 120, depth = 130, y = 0, deep = false } = {}) {
     requireRender()
     if (reflect) throw new Error('Only one reflective surface per kit')
     const rt = new T.WebGLRenderTarget(704, 396)
@@ -1505,11 +1507,13 @@ export function createKit({
  float w2=texture2D(grain,world.xz*vec2(.2,1.6)-clock*.039).r-.5;
  uv.y+=(w+w2*.33)*.07;
  vec3 view=normalize(cameraPosition-world);
- vec3 c=mix(vec3(.008,.23,.26),texture2D(refl,uv).rgb,.19+.76*pow(1.-abs(view.y),2.));
+ ${deep
+    ? 'vec3 c=mix(vec3(.008,.067,.085),texture2D(refl,uv).rgb,.32+.6*pow(1.-abs(view.y),2.));'
+    : 'vec3 c=mix(vec3(.008,.23,.26),texture2D(refl,uv).rgb,.19+.76*pow(1.-abs(view.y),2.));'}
  c+=.24*smoothstep(.29,.45,w+w2*.36);
  ${
    enhanced
-     ? `c+=vec3(1.,.85,.47)*smoothstep(.194,.37,w+w2*.59)*.73;
+     ? `c+=vec3(1.,.85,.47)*smoothstep(.194,.37,w+w2*.59)*${deep ? '.38' : '.73'};
  c*=vec3(.93,1.13,1.21);`
      : ''
  }

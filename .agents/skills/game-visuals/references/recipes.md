@@ -4,7 +4,7 @@ Use the section that matches the selected player action. Run the same input or c
 
 ## Open world · cross a biome boundary
 
-Start with a skyline silhouette and a fork visible from ground level. Give each route a distinct shape. Stamp the trail mask before scattering grass. Add fog only after checking the destination is distinguishable.
+Start with a skyline silhouette and a fork visible from ground level. Give each route a distinct shape. Use the same signed distance to the trail edge for soil tint, plant density and ground relief. Vary the edge with noise while protecting the center. See the [Ember Reach comparison](toolkit.md#ember-reach). Add fog only after checking the destination is distinguishable.
 
 Stream integer world cells, keeping gameplay records separate from disposable meshes. Use a prefetch distance at least as large as maximum travel speed times measured high-percentile load-to-visible latency, plus a safety margin. At 20 m/s and 1.5 seconds, cover at least 30 m ahead before adding margin. Teleports need explicit destination loading. Ignore obsolete responses after rapid turns.
 
@@ -32,6 +32,8 @@ The [adilet.fndr Reel](https://www.instagram.com/reel/DhdgpgMxtRl/) shows six ch
 **Replay** the same encounter in clear air and fog. Aim down sights, fire a burst and return to hip view. Compare the reticle against the projected gameplay aim point through the transition. Count the time from the first readable cue to damage against the time needed to evade. If the window is too short, thin the fog or bring the cue forward. Repeat muted and with camera shake disabled.
 
 ## Survival · return to shelter at dusk
+
+Check dry ground in grazing light before adding wetness. In the [Ember Reach study](toolkit.md#ember-reach), feeding the color texture into roughness made dark soil reflect the moon like standing water.
 
 Build three light levels around the camp, from warm task light through cooler paths to the distant skyline. Pair emissive flames with a local light. Tie intensity to fuel state. Use a distinctive crate silhouette and interaction icon within reach. Keep distant resources concealed if finding them is part of play.
 
