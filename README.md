@@ -14,4 +14,4 @@ Copy the [game-visuals folder](.agents/skills/game-visuals) into `~/.agents/skil
 
 > $game-visuals Build a lakeside shelter at dusk. Use the landscape from Highlands and the firelight from Hearth. Render it from the player's view and refine the result.
 
-[Run the scenes offline](.agents/skills/game-visuals/README.md) · [Explore the toolkit](.agents/skills/game-visuals/references/toolkit.md)
+[Browse by game type](.agents/skills/game-visuals/references/game-types.md) · [Run the scenes offline](.agents/skills/game-visuals/README.md) · [Explore the toolkit](.agents/skills/game-visuals/references/toolkit.md)
