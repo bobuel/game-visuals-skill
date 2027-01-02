@@ -27,3 +27,28 @@ python3 "$SKILL/scripts/compare.py" before.png after.png --crop 120 80 320 240
 Install Pillow for the optional checker. Crop coordinates are left, top, right, bottom in pixels. Exclude changing HUD text. For combat, crop the wind-up and impact separately. For survival, compare the same supply crate before and after lighting changes.
 
 Report the finding, player consequence, screenshot or measurement, proposed fix, cheaper fallback and retest result. State explicitly if runtime validation was unavailable.
+
+## Culling by game type
+
+The [Unity culling Reel](https://www.instagram.com/reel/DhrCk9juiiM/) shows six ways to skip rendering work. These are Three.js WebGLRenderer r180 adaptations. Frustum and backface culling are defaults for ordinary closed meshes. The other four require game-specific decisions.
+
+| Where to try it | Technique | Check in motion |
+|---|---|---|
+| Open-world forests | **Frustum culling.** Three.js tests one bounding sphere per InstancedMesh. Batch trees by patch. After editing transforms, set `instanceMatrix.needsUpdate = true`, call `computeBoundingSphere()` and pad for shader wind. | Turn at a patch edge in strong wind. Look for missing branches and compare calls against triangles. |
+| City driving | **Occlusion culling.** Use solid buildings to exclude fully hidden blocks via conservative precomputed visibility sets. Depth testing alone still submits geometry. | Round a corner at speed. Keep uncertain blocks visible, especially through fences and windows. |
+| Survival landscapes | **Distance culling.** Fade out decorative grass by range and skip the patch once its nearest edge clears the cutoff. Keep distant shelter silhouettes with cheaper meshes. | Walk back and forth across the cutoff. Check that forage and route markers remain readable. |
+| Indoor combat | **Portal culling.** Follow room connections through visible openings, narrowing the view through each doorway. Include windows and partially open doors. | Strafe past two aligned doors. An enemy visible through both must stay drawn. |
+| RPG towns and scoped shooters | **Small-object culling.** Estimate projected size in pixels using camera depth and field of view. Hide tiny decorative props with separate hide and restore thresholds. Exempt threats and pickups. | Zoom in and out. Watch for flicker, missing targets and late detail. |
+| Racing and exploration | **Backface culling.** Keep `FrontSide` on closed bodies. Fix reversed triangle winding. Use `DoubleSide` selectively on thin leaves or cloth seen from both sides. | Circle a vehicle, then walk under the canopy and inspect the leaf undersides. |
+
+Keep AI, collision and sound independent of camera visibility. Setting `visible = false` globally can also remove shadows and mirror reflections. Check each view before accepting a change.
+
+### Reproduce the forest batching test
+
+Serve the skill directory with `python3 -m http.server 8000 --bind 127.0.0.1`. Open its root page and run this in the browser console.
+
+```js
+(await import('./scripts/culling.mjs')).checkCulling()
+```
+
+The [fixture](../scripts/culling.mjs) uses 256 boxes as tree proxies in four patches, two outside the view. Chromium with SwiftShader produced identical images at 640 × 360. One batch submitted 3,072 triangles in one call. Spatial batches submitted 1,536 in two calls. This checks submission and image equality only. Use the frame audit above on the actual route to choose patch size.

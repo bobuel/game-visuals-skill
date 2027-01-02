@@ -14,7 +14,7 @@ Each entry gives a use, an implementation and a cheaper option or failure check.
 6. **Geometry clipmaps · Build H** — Center nested grid rings on snapped camera coordinates. Update exposed strips. Use fixed tiles on smaller maps.
 7. **Distance LOD · Core M** — Use LOD.addLevel(mesh,distance,hysteresis) for landmarks. Preserve silhouettes and test reversing across a boundary.
 8. **Impostors · Build L** — Replace far trees with atlas cards facing the camera. Use a few angle bins for visible rotation.
-9. **Frustum culling · Core L** — Maintain local bounding spheres for meshes and instance groups. Expand bounds for wind displacement.
+9. **Frustum culling · Core L** — Maintain local bounding spheres for meshes and instance groups. Expand bounds for wind displacement. See the [culling tests](audit.md#culling-by-game-type).
 10. **Portal visibility · Build M** — Traverse connected rooms through visible openings. Keep doors conservative and test the camera against walls.
 
 ## 2 · Terrain and ecosystems

@@ -26,7 +26,7 @@ Multiplayer is a mode across genres. For networked multiplayer projects, pair th
 
 - **First minute.** For a new game, sketch the starting view, first input, first meaningful choice and recovery from failure. Identify the riskiest assumptions and a cheap way to test each. For a small change, replay just the affected decision.
 - **Weather and sound.** Drive visuals and sound from the same simulation state. In racing, tire slip controls squeal. In survival, roof exposure changes rain volume. In combat, confirmed contact triggers impact. Pair essential sounds with visible information and test muted.
-- **Cameras and capture.** Choose views that help the player act. Keep cinematic tours optional and separate from active play. Check the same location from the gameplay camera before and after each change. Use the [audit](audit.md) for frame costs.
+- **Cameras and capture.** Choose views that help the player act. Keep cinematic tours optional and separate from active play. Check the same location from the gameplay camera before and after each change. Use the [audit](audit.md) for frame costs and [culling tests by genre](audit.md#culling-by-game-type) for disappearing objects.
 - **Hybrid example.** For a survival game with a truck, use the survival row on foot. While driving, borrow grip, engine pitch and road visibility. Check that the transition preserves fuel and weather. Include a drift score only if drifting is an objective.
 - **Branded browser demo.** When requested, keep approved branding in a replaceable configuration. Test the actual shared link on a narrow screen and record a concise clip showing one interaction, its outcome and a restart. Keep marketing and outreach outside gameplay.
 
